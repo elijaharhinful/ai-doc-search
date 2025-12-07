@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      # Database config - assumes host uses 'localhost' or 'host.docker.internal' if DB is on host
+      # If using Docker for Mac/Windows, use host.docker.internal to reach host services.
+      # If using Linux, use network_mode: host or extra_hosts.
+      - DB_HOST=host.docker.internal 
+      - DB_PORT=5432
+      - DB_USERNAME=postgres
+      - DB_PASSWORD=postgres
+      - DB_NAME=ai_doc_search
+      
+      # OpenRouter
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
+      - OPENROUTER_LLM_MODEL=openai/gpt-4-turbo-preview
+      - OPENROUTER_EMBEDDING_MODEL=openai/text-embedding-3-small
+      
+      # Vector DB Config (Pinecone or Chroma)
+      - PINECONE_API_KEY=${PINECONE_API_KEY}
+      - PINECONE_INDEX_NAME=doc-search
+      
+      # If using ChromaDB service defined below
+      # - CHROMADB_URL=http://chromadb:8000
+      # - CHROMADB_COLLECTION=documents
+      
+      - UPLOAD_DIR=./uploads
+    volumes:
+      - ./uploads:/app/uploads
+    depends_on:
+      # - chromadb # Uncomment if using ChromaDB
+      []
+
+  # Optional ChromaDB service if you want it dockerized
+  # chromadb:
+  #   image: chromadb/chroma
+  #   ports:
+  #     - "8000:8000"
+  #   volumes:
+  #     - ./chroma_data:/chroma/chroma

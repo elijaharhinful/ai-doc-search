@@ -1,0 +1,15 @@
+docker-compose.yml
+Dockerfile
+.env.example
+.gitignore
+README.md
+nest-cli.json
+package-lock.json
+package.json
+tsconfig.build.json
+tsconfig.json
+.eslintrc.js
+.prettierrc
+src/
+test/
+uploads/
